@@ -10,9 +10,10 @@ its input classes and debug bindings; installing ALS must not override them.
 Engine-version, replication-macro and RigVM adaptations now come from upstream.
 Keep new project behavior in host subclasses/configuration where possible.
 
-Update by fetching upstream, reviewing its changes and replaying this small
-patch on the new baseline. Keep a backup ref before rewriting published
-adaptation history. Publish only to the fork, then update the host gitlink.
+Update by fetching and reviewing upstream, then merging upstream/main into
+ue5.8-adapt and validating the retained patch. Preserve published history by
+default; replay commits only during an explicitly authorized history cleanup.
+Keep a local recovery bundle before a rewrite. Publish only to the fork, then update the host gitlink.
 Use an explicit `--force-with-lease` only when an existing adaptation branch
 must be rewritten; never force-push upstream or the upstream-mirror `main`.
 
